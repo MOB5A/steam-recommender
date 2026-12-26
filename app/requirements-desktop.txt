@@ -1,0 +1,12 @@
+# Desktop application runtime
+PySide6-Essentials==6.8.3
+numpy==1.26.4
+pandas==2.2.2
+
+# Tests
+pytest==8.3.2
+scipy==1.13.1
+scikit-learn==1.4.2
+
+# Windows executable build
+pyinstaller==6.11.1

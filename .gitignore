@@ -1,0 +1,96 @@
+﻿# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# ===== Virtual environments =====
+venv/
+env/
+.venv/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# ===== IDEs =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== Streamlit =====
+.streamlit/secrets.toml
+
+# ===== LaTeX build artifacts =====
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.run.xml
+*.pdf
+!report/*.pdf
+!example report.pdf
+
+# ===== Large data files that should NOT be committed =====
+# Uncomment if you do not want to push the raw dataset (160 MB+)
+# data/games.parquet
+# data/*.csv
+# data/*.json
+
+# ===== Artifact cache outside the app/ directory =====
+artifacts_recommender/
+*.pkl.bak
+
+# ===== OS junk =====
+.Trash-*
+ehthumbs.db
+Desktop.ini
+
+# ===== Large data files hosted externally (see data/README.md) =====
+data/games.parquet
+data/games_clean_featured.parquet
+
+# ===== Desktop app build output (see app/steam_recommender.spec) =====
+app/build/
+app/dist/
+app/.pytest_cache/

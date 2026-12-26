@@ -1,0 +1,128 @@
+{
+  "selected_model": "09_hybrid_quality",
+  "selectable_models": [
+    "07_hybrid_content",
+    "08_hybrid_balanced",
+    "09_hybrid_quality",
+    "10_supervised_reranker",
+    "11_mlp_reranker"
+  ],
+  "base_models_saved": [
+    "03_genre_tag_name_tfidf_cosine",
+    "06_structured_knn"
+  ],
+  "best_content_model": "03_genre_tag_name_tfidf_cosine",
+  "structured_model": "06_structured_knn",
+  "hybrid_configs": {
+    "07_hybrid_content": {
+      "base_models": {
+        "content": "03_genre_tag_name_tfidf_cosine",
+        "structured": "06_structured_knn"
+      },
+      "quality_col": "bayes_rating",
+      "weights": {
+        "content": 0.62,
+        "structured": 0.16,
+        "quality": 0.12,
+        "review_conf": 0.06,
+        "name": 0.04
+      }
+    },
+    "08_hybrid_balanced": {
+      "base_models": {
+        "content": "03_genre_tag_name_tfidf_cosine",
+        "structured": "06_structured_knn"
+      },
+      "quality_col": "bayes_rating",
+      "weights": {
+        "content": 0.5,
+        "structured": 0.18,
+        "quality": 0.2,
+        "review_conf": 0.08,
+        "name": 0.04
+      }
+    },
+    "09_hybrid_quality": {
+      "base_models": {
+        "content": "03_genre_tag_name_tfidf_cosine",
+        "structured": "06_structured_knn"
+      },
+      "quality_col": "bayes_rating",
+      "weights": {
+        "content": 0.42,
+        "structured": 0.14,
+        "quality": 0.3,
+        "review_conf": 0.1,
+        "name": 0.04
+      }
+    },
+    "10_supervised_reranker": {
+      "base_models": {
+        "content": "03_genre_tag_name_tfidf_cosine",
+        "structured": "06_structured_knn"
+      },
+      "quality_col": "supervised_quality_pred",
+      "weights": {
+        "content": 0.44,
+        "metadata": 0.0,
+        "structured": 0.14,
+        "quality": 0.3,
+        "review_conf": 0.08,
+        "name": 0.04
+      }
+    },
+    "11_mlp_reranker": {
+      "base_models": {
+        "content": "03_genre_tag_name_tfidf_cosine",
+        "structured": "06_structured_knn"
+      },
+      "quality_col": "mlp_quality_pred",
+      "weights": {
+        "content": 0.44,
+        "metadata": 0.0,
+        "structured": 0.14,
+        "quality": 0.3,
+        "review_conf": 0.08,
+        "name": 0.04
+      }
+    }
+  },
+  "top_k": 20,
+  "candidate_k": 250,
+  "hybrid_candidate_k": 100,
+  "user_rating_scale": [
+    1.0,
+    10.0
+  ],
+  "user_rating_neutral": 5.5,
+  "supervised_model": "lightgbm",
+  "quality_guardrail": {
+    "min_reviews": 50,
+    "bayes_rating_threshold": 0.8568956813244939
+  },
+  "ir_metrics": {
+    "relevance_min_shared_tags": 3,
+    "relevance_min_tag_jaccard": 0.5,
+    "eval_queries": 350
+  },
+  "reranker_split": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "app_table": {
+    "description_chars": 500,
+    "screenshots_kept": 6,
+    "compression": "zstd"
+  },
+  "rows": 92423,
+  "notes": [
+    "Only hybrid content, hybrid balanced, hybrid quality, supervised LightGBM reranker, and MLP neural reranker are selectable.",
+    "Hybrid models use content and structured candidate sources only.",
+    "Metadata model artifacts are not saved because metadata was removed from hybrid scoring.",
+    "AppID is the stable key because Name has duplicates.",
+    "No per-game recommendation lists are saved; the app queries saved indexes live.",
+    "NearestNeighbors indexes are rebuilt from the saved feature matrices at app start-up.",
+    "games_app_table.parquet is a slim table: only columns read by the app, truncated description, 6 screenshots, zstd."
+  ]
+}
